@@ -20,6 +20,10 @@ export const metadata: Metadata = {
     template: "%s — Linae",
   },
   description: DESCRIPCION,
+  // iOS convierte en enlace subrayado lo que parezca dirección, correo o teléfono
+  // ("Colombia" quedaba subrayado en el pie). Los contactos reales ya son enlaces
+  // propios, con su estilo.
+  formatDetection: { telephone: false, address: false, email: false, date: false, url: false },
   openGraph: {
     title: TITULO_DEFAULT,
     description: DESCRIPCION,

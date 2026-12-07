@@ -1,4 +1,5 @@
 import Image from "next/image";
+import WhatsAppLink from "@/components/ui/WhatsAppLink";
 import { contacto, marca } from "@/content/site";
 
 export default function Footer() {
@@ -18,13 +19,21 @@ export default function Footer() {
           {marca.tagline}
         </span>
       </div>
-      <div
-        className="flex flex-col gap-1 text-ink/70 sm:items-end"
-        style={{ fontFamily: "var(--font-aux)" }}
-      >
-        <span>{contacto.ciudad}</span>
-        <span>{contacto.email}</span>
-        <span>{contacto.instagram}</span>
+      <div className="flex flex-col gap-4 sm:items-end" style={{ fontFamily: "var(--font-aux)" }}>
+        {/* El WhatsApp es el canal principal: va primero y más grande. */}
+        <div className="flex flex-col sm:items-end">
+          <span className="text-xs uppercase tracking-wide text-ink/60">WhatsApp</span>
+          <span className="text-lg text-ink">
+            <WhatsAppLink />
+          </span>
+        </div>
+        <div className="flex flex-col text-ink/70 sm:items-end">
+          <a href={`mailto:${contacto.email}`} className="py-1 hover:text-burgundy">
+            {contacto.email}
+          </a>
+          <span className="py-1">{contacto.ciudad}</span>
+          <span className="py-1">{contacto.instagram}</span>
+        </div>
       </div>
     </footer>
   );

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Button from "@/components/ui/Button";
+import WhatsAppLink from "@/components/ui/WhatsAppLink";
 import FadeIn from "@/components/motion/FadeIn";
 import { WHATSAPP_URL, contacto, marca } from "@/content/site";
 
@@ -37,9 +38,12 @@ export default function ContactoPage() {
             className="flex flex-col gap-4"
             style={{ fontFamily: "var(--font-aux)", fontSize: "var(--fs-body)" }}
           >
+            {/* El WhatsApp es el canal principal de contacto: va primero. */}
             <div>
-              <dt className="text-xs uppercase tracking-wide text-ink/40">Ciudad</dt>
-              <dd>{contacto.ciudad}</dd>
+              <dt className="text-xs uppercase tracking-wide text-ink/40">WhatsApp</dt>
+              <dd>
+                <WhatsAppLink />
+              </dd>
             </div>
             <div>
               <dt className="text-xs uppercase tracking-wide text-ink/40">Correo</dt>
@@ -50,18 +54,8 @@ export default function ContactoPage() {
               </dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-wide text-ink/40">WhatsApp</dt>
-              <dd>
-                <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Escribir por WhatsApp al ${contacto.telefono} (se abre en otra pestaña)`}
-                  className="underline underline-offset-4 hover:text-burgundy"
-                >
-                  {contacto.telefono}
-                </a>
-              </dd>
+              <dt className="text-xs uppercase tracking-wide text-ink/40">Ciudad</dt>
+              <dd>{contacto.ciudad}</dd>
             </div>
             <div>
               <dt className="text-xs uppercase tracking-wide text-ink/40">Instagram</dt>
