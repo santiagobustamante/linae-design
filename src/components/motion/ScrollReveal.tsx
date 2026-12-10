@@ -12,8 +12,8 @@ type Variant = "text" | "image";
  * con prefers-reduced-motion o sin JavaScript el contenido se ve siempre.
  *
  * Usa IntersectionObserver y no posiciones de scroll calculadas de antemano:
- * así sigue funcionando cuando el layout cambia (filtros de proyectos, sección
- * fijada, tipografías que cargan), que antes dejaba bloques invisibles.
+ * así sigue funcionando cuando el layout cambia (filtros de proyectos,
+ * tipografías que cargan), que antes dejaba bloques invisibles.
  */
 export default function ScrollReveal({
   children,

@@ -24,7 +24,7 @@ export default function Button({
   const { ref, onPointerMove, onPointerLeave } = useMagnetic<HTMLAnchorElement>();
 
   const base =
-    "inline-flex items-center justify-center rounded-full px-6 py-3 text-sm uppercase tracking-wide transition-[background-color,color,transform] duration-200 ease-out";
+    "t-etiqueta inline-flex items-center justify-center rounded-full px-7 py-3.5 transition-[background-color,color,transform] duration-200 ease-out";
   const styles =
     variant === "primary"
       ? "bg-burgundy text-paper hover:bg-ink"
@@ -40,7 +40,6 @@ export default function Button({
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
       className={`${base} ${styles}`}
-      style={{ fontFamily: "var(--font-subtitle)" }}
     >
       {children}
     </Link>

@@ -1,3 +1,4 @@
+import { Libre_Franklin } from "next/font/google";
 import localFont from "next/font/local";
 
 // Título — tipografía oficial del Brand Book de Linae.
@@ -19,10 +20,14 @@ export const plantinMTPro = localFont({
   display: "swap",
 });
 
-// Subtítulo / Texto — el Brand Book pide Franklin Gothic Heavy / Book.
-// PENDIENTE: no hay archivos con licencia web en Recursos/Fuentes todavía.
-// Mientras llegan, usamos un fallback de sistema con proporciones similares
-// (grotesca condensada/neutra) para no bloquear el desarrollo. En cuanto
-// Yuliana entregue los .woff2 con licencia, reemplazar por localFont() igual
-// que arriba y quitar este comentario.
-export const franklinGothicFallbackVar = "--font-body";
+// Subtítulo (Heavy, 800) y texto (Book, 400): el Brand Book pide Franklin
+// Gothic, pero no hay archivos con licencia web. Libre Franklin es una versión
+// libre (OFL) del mismo diseño; Next la descarga al compilar y la sirve desde
+// el propio sitio. Si Yuliana consigue la original, se cambia aquí por
+// localFont() y nada más.
+export const libreFranklin = Libre_Franklin({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-franklin",
+  display: "swap",
+});

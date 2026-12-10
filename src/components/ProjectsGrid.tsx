@@ -57,12 +57,11 @@ export default function ProjectsGrid({ proyectos }: { proyectos: Proyecto[] }) {
             type="button"
             onClick={() => elegir(cat)}
             aria-pressed={filtro === cat}
-            className={`rounded-full border px-4 py-2 text-xs uppercase tracking-wide transition-colors ${
+            className={`t-etiqueta rounded-full border px-4 py-2 transition-colors ${
               filtro === cat
                 ? "border-ink bg-ink text-paper"
                 : "border-ink/20 text-ink/70 hover:border-ink"
             }`}
-            style={{ fontFamily: "var(--font-subtitle)" }}
           >
             {cat}
           </button>

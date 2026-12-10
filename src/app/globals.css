@@ -9,20 +9,17 @@
   --sage: #8a9a86; /* Verde Salvia — subtítulo/acento */
   --dustyrose: #d4a3a5; /* Rosa Polvoriento — acentos secundarios */
 
-  /* Franklin Gothic (Subtítulo/Texto oficiales) aún no tiene archivos con
-     licencia web en Recursos/Fuentes. Fallback temporal con proporciones
-     similares — en Windows "Franklin Gothic Medium" suele existir de forma
-     nativa. Reemplazar en cuanto lleguen los .woff2 reales. */
-  --font-body-fallback: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
-  --font-subtitle-fallback: "Franklin Gothic Heavy", "Arial Black", Arial, sans-serif;
-
-  /* Escala tipográfica responsive (clamp) — Fase 2 */
-  --fs-display: clamp(2.75rem, 1.9rem + 4.2vw, 6.5rem);
-  --fs-h1: clamp(2.25rem, 1.65rem + 2.8vw, 4.25rem);
-  --fs-h2: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem);
-  --fs-subtitle: clamp(0.8rem, 0.72rem + 0.35vw, 1rem);
-  --fs-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
-  --fs-aux: clamp(0.85rem, 0.82rem + 0.1vw, 0.95rem);
+  /* Escala del Brand Book (p. 22–25): Título 100, Subtítulo 22, Texto 18 y
+     Auxiliar 15. El manual los da en puntos para su formato de presentación;
+     aquí son los mismos números en píxeles en computador, menores en el
+     teléfono. Lo marcado como "propuesto" no está definido en el manual. */
+  --fs-titulo: clamp(3rem, 1.5rem + 6vw, 6.25rem); /* 48 → 100 */
+  --fs-seccion: clamp(2rem, 1.4rem + 2.4vw, 3rem); /* propuesto: 32 → 48 */
+  --fs-subtitulo: clamp(1.0625rem, 0.875rem + 0.65vw, 1.375rem); /* 17 → 22 */
+  --fs-entradilla: clamp(1.1875rem, 1.05rem + 0.4vw, 1.375rem); /* propuesto: 19 → 22 */
+  --fs-texto: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem); /* 17 → 18 */
+  --fs-aux: clamp(0.875rem, 0.84rem + 0.1vw, 0.9375rem); /* 14 → 15 */
+  --fs-etiqueta: 0.8125rem; /* propuesto: 13 (menú, botones, rótulos) */
 
   /* Contenedor y retícula — Fase 2 */
   --container-max: 1440px;
@@ -40,8 +37,9 @@
   /* Jerarquía tipográfica — Brand Book Linae */
   --font-title: var(--font-title); /* Sully Jonquieres, inyectada por next/font en <html> */
   --font-aux: var(--font-aux); /* Plantin MT Pro, inyectada por next/font en <html> */
-  --font-body: var(--font-body-fallback); /* Franklin Gothic Book — pendiente */
-  --font-subtitle: var(--font-subtitle-fallback); /* Franklin Gothic Heavy — pendiente */
+  /* Franklin Gothic Book y Heavy (ver src/fonts). */
+  --font-body: var(--font-franklin), Arial, sans-serif;
+  --font-subtitle: var(--font-franklin), Arial, sans-serif;
 }
 
 body {
@@ -50,11 +48,77 @@ body {
   font-family: var(--font-body);
 }
 
-/* Títulos grandes: el mismo interlineado apretado del inicio (con el 1.5 del
-   cuerpo, un título de dos líneas quedaba abierto) y sin palabras huérfanas. */
-h1 {
-  line-height: 1.1;
-  text-wrap: balance;
+@layer base {
+  /* Títulos: con el 1.5 del cuerpo, uno de dos líneas quedaba abierto. */
+  h1 {
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+}
+
+/* ───────────── Jerarquía tipográfica del Brand Book ───────────── */
+
+/* En capa `components` para que las utilidades de Tailwind (color, ancho,
+   interlineado) puedan ajustarlas en cada caso. */
+@layer components {
+  /* Título: Sully Jonquieres, con mayúscula inicial. */
+  .t-titulo,
+  .t-seccion {
+    font-family: var(--font-title);
+    text-wrap: balance;
+  }
+  .t-titulo {
+    font-size: var(--fs-titulo);
+    line-height: 1.05;
+  }
+  .t-seccion {
+    font-size: var(--fs-seccion);
+    line-height: 1.12;
+  }
+  /* Subtítulo: Franklin Gothic Heavy en mayúsculas. */
+  .t-subtitulo,
+  .t-etiqueta {
+    font-family: var(--font-subtitle);
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .t-subtitulo {
+    font-size: var(--fs-subtitulo);
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+    text-wrap: balance;
+  }
+  .t-etiqueta {
+    font-size: var(--fs-etiqueta);
+    line-height: 1.35;
+    letter-spacing: 0.1em;
+  }
+  /* Texto: Franklin Gothic Book. */
+  .t-entradilla,
+  .t-texto {
+    font-family: var(--font-body);
+    text-wrap: pretty;
+  }
+  .t-entradilla {
+    font-size: var(--fs-entradilla);
+    line-height: 1.5;
+  }
+  .t-texto {
+    font-size: var(--fs-texto);
+    line-height: 1.65;
+  }
+  /* Auxiliar: Plantin MT Pro. La "miga" es el rótulo "> Capítulo…" del manual
+     (el signo es decorativo: no lo leen los lectores de pantalla). */
+  .t-aux,
+  .t-miga {
+    font-family: var(--font-aux);
+    font-size: var(--fs-aux);
+    line-height: 1.45;
+  }
+  .t-miga::before {
+    content: "> ";
+    content: "> " / "";
+  }
 }
 
 /* Contenedor estándar del sitio. width:100% es necesario: si este elemento
@@ -79,7 +143,10 @@ h1 {
 .linea-titular {
   display: block;
   overflow: hidden;
+  /* El relleno deja sitio a las letras que bajan dentro del recorte; el margen
+     negativo evita que ese sitio abra el interlineado entre líneas. */
   padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
   text-wrap: balance;
 }
 .anim-palabra {

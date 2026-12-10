@@ -70,14 +70,14 @@ export default function ProjectCard({
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
           <Pill categoria={proyecto.categoria} />
-          <span className="text-xs text-ink/50" style={{ fontFamily: "var(--font-aux)" }}>
+          <span className="t-aux text-ink/60">
             {proyecto.anio}
           </span>
         </div>
-        <h3 className="text-2xl" style={{ fontFamily: "var(--font-title)" }}>
+        <h3 className="t-seccion text-[1.75rem]">
           {proyecto.nombre}
         </h3>
-        <p className="text-sm text-ink/70" style={{ fontFamily: "var(--font-aux)" }}>
+        <p className="t-texto text-base text-ink/75">
           {proyecto.resumenCorto}
         </p>
       </div>

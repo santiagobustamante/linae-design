@@ -9,8 +9,7 @@ const categoryStyles: Record<Proyecto["categoria"], string> = {
 export default function Pill({ categoria }: { categoria: Proyecto["categoria"] }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full px-3 py-1 text-xs uppercase tracking-wide ${categoryStyles[categoria]}`}
-      style={{ fontFamily: "var(--font-subtitle)" }}
+      className={`t-etiqueta inline-flex items-center rounded-full px-3 py-1 text-[0.6875rem] ${categoryStyles[categoria]}`}
     >
       {categoria}
     </span>

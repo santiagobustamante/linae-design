@@ -1,3 +1,4 @@
+import BrandBanner from "@/components/ui/BrandBanner";
 import Button from "@/components/ui/Button";
 import UnderlineLink from "@/components/ui/UnderlineLink";
 import ProjectCard from "@/components/ui/ProjectCard";
@@ -13,27 +14,11 @@ export default function Home() {
   return (
     <main className="flex flex-col gap-24 pb-24">
       <section className="container-brand flex flex-col gap-8 pt-12 sm:pt-20">
-        <FadeIn>
-          <p
-            className="text-xs uppercase tracking-[0.2em] text-burgundy"
-            style={{ fontFamily: "var(--font-subtitle)" }}
-          >
-            {hero.kicker}
-          </p>
-        </FadeIn>
-        <h1
-          className="max-w-4xl"
-          style={{ fontFamily: "var(--font-title)", fontSize: "var(--fs-display)", lineHeight: 1.05 }}
-        >
+        <h1 className="t-titulo max-w-5xl">
           <RevealText text={hero.titulo} />
         </h1>
         <FadeIn delay={0.1}>
-          <p
-            className="max-w-xl text-ink/70"
-            style={{ fontFamily: "var(--font-aux)", fontSize: "var(--fs-body)" }}
-          >
-            {hero.intro}
-          </p>
+          <p className="t-entradilla max-w-xl text-ink/75">{hero.intro}</p>
         </FadeIn>
         <FadeIn delay={0.2}>
           <Button href="/proyectos" variant="primary">
@@ -42,21 +27,21 @@ export default function Home() {
         </FadeIn>
       </section>
 
-      <ScrollReveal variant="text" className="container-brand">
-        <blockquote
-          className="max-w-3xl text-ink"
-          style={{ fontFamily: "var(--font-title)", fontSize: "var(--fs-h1)", lineHeight: 1.15 }}
-        >
-          &ldquo;{metodo.filosofia}&rdquo;
-        </blockquote>
-      </ScrollReveal>
+      <BrandBanner>
+        <div className="container-brand py-20 sm:py-28">
+          <ScrollReveal variant="text">
+            <figure className="flex max-w-3xl flex-col gap-6">
+              <figcaption className="t-miga">{metodo.titulo}</figcaption>
+              <blockquote className="t-seccion">&ldquo;{metodo.filosofia}&rdquo;</blockquote>
+            </figure>
+          </ScrollReveal>
+        </div>
+      </BrandBanner>
 
       <section className="container-brand flex flex-col gap-10">
         <ScrollReveal variant="text">
-          <div className="flex items-end justify-between">
-            <h2 style={{ fontFamily: "var(--font-title)", fontSize: "var(--fs-h2)" }}>
-              Proyectos seleccionados
-            </h2>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="t-seccion">Proyectos seleccionados</h2>
             <UnderlineLink href="/proyectos">Ver todos</UnderlineLink>
           </div>
         </ScrollReveal>
@@ -73,13 +58,8 @@ export default function Home() {
         variant="text"
         className="container-brand flex flex-col gap-6 border-t border-ink/10 pt-16"
       >
-        <h2 style={{ fontFamily: "var(--font-title)", fontSize: "var(--fs-h2)" }}>
-          {contacto.titulo}
-        </h2>
-        <p
-          className="max-w-xl text-ink/70"
-          style={{ fontFamily: "var(--font-aux)", fontSize: "var(--fs-body)" }}
-        >
+        <h2 className="t-seccion">{contacto.titulo}</h2>
+        <p className="t-texto max-w-xl text-ink/75">
           {contacto.subtitulo} — {contacto.ciudad}.
         </p>
         <div>

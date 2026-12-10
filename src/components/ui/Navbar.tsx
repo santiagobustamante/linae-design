@@ -41,7 +41,7 @@ export default function Navbar() {
         <Link href="/" onClick={() => setOpen(false)}>
           <Image
             src="/assets/brand/linae-logotype-transparent.png"
-            alt="Linæ Design"
+            alt="Linae Design"
             width={150}
             height={80}
             loading="eager"
@@ -50,7 +50,7 @@ export default function Navbar() {
         </Link>
       </div>
 
-      <nav className="hidden items-center gap-8 text-sm uppercase tracking-wide sm:flex">
+      <nav className="hidden items-center gap-8 sm:flex">
         {links.map((link) => (
           <UnderlineLink key={link.href} href={link.href}>
             {link.label}
@@ -77,7 +77,7 @@ export default function Navbar() {
       <nav
         id="mobile-nav"
         inert={!open}
-        className={`absolute left-0 right-0 top-full flex flex-col border-y border-ink/10 bg-cream px-6 py-4 text-sm uppercase tracking-wide shadow-xl shadow-ink/10 transition-[opacity,translate,visibility] duration-250 ease-out motion-reduce:transition-none sm:hidden ${
+        className={`absolute left-0 right-0 top-full flex flex-col border-y border-ink/10 bg-cream px-6 py-4 shadow-xl shadow-ink/10 transition-[opacity,translate,visibility] duration-250 ease-out motion-reduce:transition-none sm:hidden ${
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
         }`}
       >
@@ -86,8 +86,7 @@ export default function Navbar() {
             key={link.href}
             href={link.href}
             onClick={() => setOpen(false)}
-            className="py-2.5"
-            style={{ fontFamily: "var(--font-aux)" }}
+            className="t-etiqueta py-2.5"
           >
             {link.label}
           </Link>

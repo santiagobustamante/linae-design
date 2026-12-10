@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { sullyJonquieres, plantinMTPro } from "@/fonts";
+import { sullyJonquieres, plantinMTPro, libreFranklin } from "@/fonts";
 import { SITE_URL } from "@/content/site";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import { SCRIPT_INTRO } from "@/components/motion/IntroContext";
@@ -44,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="es"
       // Sin h-full: Lenis mide el alto de <html> para saber hasta dónde scrollear.
-      className={`${sullyJonquieres.variable} ${plantinMTPro.variable} antialiased`}
+      className={`${sullyJonquieres.variable} ${plantinMTPro.variable} ${libreFranklin.variable} antialiased`}
       // SCRIPT_INTRO agrega atributos data-* antes de que React hidrate.
       suppressHydrationWarning
     >

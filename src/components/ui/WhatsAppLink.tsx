@@ -11,7 +11,8 @@ export default function WhatsAppLink() {
       rel="noopener noreferrer"
       aria-label={`Escribir por WhatsApp al ${contacto.telefono} (se abre en otra pestaña)`}
       // py-1 con -my-1: el área táctil crece en alto sin mover el resto del diseño.
-      className="inline-block -my-1 py-1 underline underline-offset-4 hover:text-burgundy"
+      // Al pasar el puntero se atenúa: sirve sobre crema y sobre borgoña.
+      className="inline-block -my-1 py-1 underline underline-offset-4 hover:opacity-70"
     >
       {contacto.telefono}
     </a>

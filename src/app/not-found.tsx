@@ -8,19 +8,13 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main className="container-brand flex flex-1 flex-col items-start justify-center gap-6 py-24">
-      <p
-        className="text-xs uppercase tracking-[0.2em] text-burgundy"
-        style={{ fontFamily: "var(--font-subtitle)" }}
-      >
+      <p className="t-subtitulo text-burgundy">
         Error 404
       </p>
-      <h1 style={{ fontFamily: "var(--font-title)", fontSize: "var(--fs-h1)" }}>
+      <h1 className="t-titulo max-w-3xl">
         Esta página no existe.
       </h1>
-      <p
-        className="max-w-xl text-ink/70"
-        style={{ fontFamily: "var(--font-aux)", fontSize: "var(--fs-body)" }}
-      >
+      <p className="t-texto max-w-xl text-ink/75">
         Puede que el enlace esté roto o que la página se haya movido. Vuelve al inicio o mira los
         proyectos del portafolio.
       </p>

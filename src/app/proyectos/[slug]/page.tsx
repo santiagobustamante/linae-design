@@ -5,7 +5,7 @@ import Pill from "@/components/ui/Pill";
 import UnderlineLink from "@/components/ui/UnderlineLink";
 import FadeIn from "@/components/motion/FadeIn";
 import ScrollReveal from "@/components/motion/ScrollReveal";
-import ProcesoPinned from "@/components/motion/ProcesoPinned";
+import Proceso from "@/components/ui/Proceso";
 import BeforeAfterSlider from "@/components/motion/BeforeAfterSlider";
 import { SIZES_PORTADA } from "@/components/motion/SharedImageTransition";
 import { proyectos } from "@/content/proyectos";
@@ -74,19 +74,16 @@ export default async function ProyectoPage({ params }: { params: Promise<Params>
 
         <FadeIn>
           <header className="flex flex-col gap-4">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
               <Pill categoria={proyecto.categoria} />
-              <span className="text-xs text-ink/50" style={{ fontFamily: "var(--font-aux)" }}>
-                {proyecto.curso} · {proyecto.anio}
+              <span className="t-aux text-ink/60">
+                {proyecto.curso}&nbsp;·&nbsp;{proyecto.anio}
               </span>
             </div>
-            <h1 style={{ fontFamily: "var(--font-title)", fontSize: "var(--fs-display)" }}>
+            <h1 className="t-titulo">
               {proyecto.nombre}
             </h1>
-            <p
-              className="max-w-2xl text-ink/70"
-              style={{ fontFamily: "var(--font-aux)", fontSize: "var(--fs-body)" }}
-            >
+            <p className="t-entradilla max-w-2xl text-ink/75">
               {proyecto.resumenCorto}
             </p>
           </header>
@@ -122,13 +119,10 @@ export default async function ProyectoPage({ params }: { params: Promise<Params>
               { titulo: "El reto", texto: proyecto.reto },
             ].map((bloque) => (
               <section key={bloque.titulo} className="flex flex-col gap-3">
-                <h2
-                  className="text-xs uppercase tracking-[0.2em] text-burgundy"
-                  style={{ fontFamily: "var(--font-subtitle)" }}
-                >
+                <h2 className="t-subtitulo text-burgundy">
                   {bloque.titulo}
                 </h2>
-                <p style={{ fontFamily: "var(--font-aux)", fontSize: "var(--fs-body)" }}>
+                <p className="t-texto">
                   {bloque.texto}
                 </p>
               </section>
@@ -137,24 +131,21 @@ export default async function ProyectoPage({ params }: { params: Promise<Params>
         </ScrollReveal>
       </div>
 
-      <ProcesoPinned pasos={proyecto.proceso} />
+      <Proceso pasos={proyecto.proceso} />
 
       <div className="container-brand flex flex-col gap-12">
         <ScrollReveal variant="text">
           <section className="flex flex-col gap-5">
-            <h2
-              className="text-xs uppercase tracking-[0.2em] text-burgundy"
-              style={{ fontFamily: "var(--font-subtitle)" }}
-            >
+            <h2 className="t-subtitulo text-burgundy">
               {proyecto.clavesTitulo}
             </h2>
             <dl className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {proyecto.claves.map((c) => (
                 <div key={c.titulo} className="flex flex-col gap-2 border-t border-ink/15 pt-4">
-                  <dt className="text-xl" style={{ fontFamily: "var(--font-title)" }}>
+                  <dt className="t-etiqueta text-[0.9375rem]">
                     {c.titulo}
                   </dt>
-                  <dd className="text-sm text-ink/70" style={{ fontFamily: "var(--font-aux)" }}>
+                  <dd className="t-texto text-ink/75">
                     {c.texto}
                   </dd>
                 </div>
@@ -166,13 +157,10 @@ export default async function ProyectoPage({ params }: { params: Promise<Params>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
           <ScrollReveal variant="text" className="lg:col-span-2">
             <section className="flex flex-col gap-3">
-              <h2
-                className="text-xs uppercase tracking-[0.2em] text-burgundy"
-                style={{ fontFamily: "var(--font-subtitle)" }}
-              >
+              <h2 className="t-subtitulo text-burgundy">
                 Resultado
               </h2>
-              <p style={{ fontFamily: "var(--font-aux)", fontSize: "var(--fs-body)" }}>
+              <p className="t-texto">
                 {proyecto.resultado}
               </p>
             </section>
@@ -181,22 +169,16 @@ export default async function ProyectoPage({ params }: { params: Promise<Params>
           <ScrollReveal variant="text">
             <aside className="flex flex-col gap-6 border-t border-ink/10 pt-6 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
               <div>
-                <h3
-                  className="text-xs uppercase tracking-wide text-ink/40"
-                  style={{ fontFamily: "var(--font-aux)" }}
-                >
+                <h3 className="t-etiqueta text-burgundy">
                   Rol de Yuliana
                 </h3>
-                <p style={{ fontFamily: "var(--font-aux)" }}>{proyecto.rolDeYuliana}</p>
+                <p className="t-texto">{proyecto.rolDeYuliana}</p>
               </div>
               <div>
-                <h3
-                  className="text-xs uppercase tracking-wide text-ink/40"
-                  style={{ fontFamily: "var(--font-aux)" }}
-                >
+                <h3 className="t-etiqueta text-burgundy">
                   Equipo
                 </h3>
-                <p style={{ fontFamily: "var(--font-aux)" }}>{proyecto.equipo.join(", ")}</p>
+                <p className="t-texto">{proyecto.equipo.join(", ")}</p>
               </div>
             </aside>
           </ScrollReveal>
@@ -204,10 +186,7 @@ export default async function ProyectoPage({ params }: { params: Promise<Params>
 
         {isLuxa && boceto && resultado && (
           <ScrollReveal variant="image" className="flex flex-col gap-3">
-            <h2
-              className="text-xs uppercase tracking-[0.2em] text-burgundy"
-              style={{ fontFamily: "var(--font-subtitle)" }}
-            >
+            <h2 className="t-subtitulo text-burgundy">
               Del boceto al resultado
             </h2>
             <BeforeAfterSlider
@@ -253,10 +232,7 @@ export default async function ProyectoPage({ params }: { params: Promise<Params>
         {proyecto.aplicaciones && (
           <ScrollReveal variant="image">
             <section className="flex flex-col gap-5">
-              <h2
-                className="text-xs uppercase tracking-[0.2em] text-burgundy"
-                style={{ fontFamily: "var(--font-subtitle)" }}
-              >
+              <h2 className="t-subtitulo text-burgundy">
                 Aplicaciones de marca · mockups conceptuales
               </h2>
               <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">

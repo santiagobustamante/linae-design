@@ -22,37 +22,21 @@ const swatches = [
   { name: "Rosa Polvoriento", hex: "#D4A3A5", className: "bg-dustyrose text-ink" },
 ];
 
-const typeScale: { label: string; cssVar: string; fontVar: string; sample: string }[] = [
-  { label: "Display", cssVar: "--fs-display", fontVar: "--font-title", sample: "Linæ" },
-  { label: "H1", cssVar: "--fs-h1", fontVar: "--font-title", sample: "Diseñar desde la escucha" },
-  { label: "H2", cssVar: "--fs-h2", fontVar: "--font-title", sample: "Proyectos seleccionados" },
-  {
-    label: "Subtítulo",
-    cssVar: "--fs-subtitle",
-    fontVar: "--font-subtitle",
-    sample: "BRANDING — 2025",
-  },
-  {
-    label: "Texto",
-    cssVar: "--fs-body",
-    fontVar: "--font-body",
-    sample: "El diseño es un acto de empatía.",
-  },
-  {
-    label: "Auxiliar",
-    cssVar: "--fs-aux",
-    fontVar: "--font-aux",
-    sample: "Investigar · Prototipar · Materializar.",
-  },
+// Jerarquía del Brand Book (p. 22–25); las clases viven en globals.css.
+const typeScale: { label: string; clase: string; sample: string }[] = [
+  { label: "Título · Sully Jonquieres · 100", clase: "t-titulo", sample: "Linae" },
+  { label: "Título de sección · propuesto · 48", clase: "t-seccion", sample: "Proyectos seleccionados" },
+  { label: "Subtítulo · Franklin Heavy · 22", clase: "t-subtitulo", sample: "Origen de la forma" },
+  { label: "Entradilla · propuesto · 22", clase: "t-entradilla", sample: "Diseñar comienza por escuchar" },
+  { label: "Texto · Franklin Book · 18", clase: "t-texto", sample: "El diseño es un acto de empatía." },
+  { label: "Auxiliar · Plantin MT Pro · 15", clase: "t-aux", sample: "Investigar · Prototipar · Materializar." },
+  { label: "Etiqueta · propuesto · 13", clase: "t-etiqueta", sample: "Menú, botones y rótulos" },
 ];
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="container-brand flex flex-col gap-6 py-12">
-      <h2
-        className="text-xs uppercase tracking-[0.2em] text-burgundy"
-        style={{ fontFamily: "var(--font-subtitle)" }}
-      >
+      <h2 className="t-etiqueta text-burgundy">
         {title}
       </h2>
       {children}
@@ -77,28 +61,22 @@ export default function StyleGuidePage() {
         </div>
       </Section>
 
-      <Section title="02 — Escala tipográfica (clamp, responsive)">
+      <Section title="02 — Jerarquía tipográfica del Brand Book">
         <div className="flex flex-col gap-6">
           {typeScale.map((t) => (
-            <div key={t.label} className="border-b border-ink/10 pb-4">
-              <p
-                className="text-xs uppercase tracking-wide text-ink/40"
-                style={{ fontFamily: "var(--font-aux)" }}
-              >
-                {t.label} · var({t.cssVar})
+            <div key={t.clase} className="border-b border-ink/10 pb-4">
+              <p className="t-aux text-ink/50">
+                {t.label} · .{t.clase}
               </p>
-              <p
-                style={{
-                  fontFamily: `var(${t.fontVar})`,
-                  fontSize: `var(${t.cssVar})`,
-                  lineHeight: 1.1,
-                }}
-              >
-                {t.sample}
-              </p>
+              <p className={t.clase}>{t.sample}</p>
             </div>
           ))}
         </div>
+        <p className="t-aux text-ink/60">
+          El manual da los tamaños en puntos; en la web son los mismos números en píxeles en
+          computador. Franklin Gothic se muestra con Libre Franklin. JetBrains Mono queda
+          reservada para el logo (p. 5).
+        </p>
       </Section>
 
       <Section title="03 — Retícula (12 columnas desktop / 4 mobile)">
@@ -180,7 +158,7 @@ export default function StyleGuidePage() {
           <div className="flex flex-col gap-2">
             <Image
               src="/assets/brand/linae-logotype.png"
-              alt="Logotipo Linæ Design"
+              alt="Logotipo Linae Design"
               width={280}
               height={149}
             />
@@ -191,7 +169,7 @@ export default function StyleGuidePage() {
           <div className="flex flex-col gap-2">
             <Image
               src="/assets/brand/linae-isotipo-badge.png"
-              alt="Isotipo de Linæ, el monograma æ, en formato de badge"
+              alt="Isotipo de Linae, el monograma æ, en formato de badge"
               width={120}
               height={113}
               className="rounded-sm"
@@ -205,14 +183,6 @@ export default function StyleGuidePage() {
           Pendiente real: estos son recortes en alta resolución del PDF, no un archivo
           vectorial (SVG/AI). Sirven para web, pero para impresión/gran formato se sigue
           necesitando el vector original de Yuliana.
-        </p>
-      </Section>
-
-      <Section title="10 — Cursor personalizado">
-        <p className="text-sm text-ink/70" style={{ fontFamily: "var(--font-aux)" }}>
-          Activo en esta página (en dispositivos con mouse): un punto borgoña sigue el
-          cursor 1:1, sin inercia. El efecto magnético sobre botones/links y el suavizado
-          llegan en Fase 4.
         </p>
       </Section>
     </main>
