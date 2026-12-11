@@ -20,7 +20,7 @@ export const hero = {
   titulo: "Diseñar desde la escucha\npara dar forma a lo que perdura.",
   intro:
     "Soy Yuliana Salazar, diseñadora industrial de la Universidad Nacional de Colombia. Desde Bogotá investigo, prototipo y materializo objetos, servicios e identidades que nacen de comprender a quien los habita.",
-  cta: "Ver proyectos",
+  cta: "Sobre mí",
 };
 
 // Los títulos de capítulo salen del índice de POrt.pdf (p. 2).
@@ -44,6 +44,12 @@ export const sobreMi = {
     "Disfruto explorar el diseño desde distintas escalas: investigar, prototipar y desarrollar proyectos, así como construir el lenguaje visual y fotográfico que los acompaña. Para mí, cada proyecto es el resultado de escuchar con rigor para transformar una idea en materia con sentido.",
   ],
   proceso: "Investigar · Prototipar · Materializar",
+  habilidades: [
+    { sigla: "Rh", nombre: "Rhino", area: "Modelado 3D", uso: "Modelado de superficies", color: "bg-burgundy text-cream" },
+    { sigla: "Fu", nombre: "Fusion", area: "Modelado 3D", uso: "Modelado paramétrico y planos", color: "bg-sage text-ink" },
+    { sigla: "Ai", nombre: "Adobe Illustrator", area: "Diseño gráfico", uso: "Identidad y piezas gráficas", color: "bg-dustyrose text-ink" },
+    { sigla: "Id", nombre: "Adobe InDesign", area: "Diseño editorial", uso: "Manuales y publicaciones", color: "bg-ink text-cream" },
+  ],
   educacion: [
     {
       titulo: "Diseño Industrial",
@@ -79,13 +85,6 @@ export const metodo = {
   },
   filosofia:
     "El diseño es un acto de empatía porque ningún objeto o sistema tiene sentido si no nace de comprender a quien lo habita.",
-  valores: [
-    {
-      titulo: "El buen diseño no se impone, dialoga",
-      texto:
-        "El diseño no nace de un escritorio ni de certezas individuales. Nace de la escucha activa, la lectura del contexto y el respeto por el territorio.",
-    },
-  ],
 };
 
 type Pieza = {
@@ -130,17 +129,13 @@ export const practica: { titulo: string; piezas: Pieza[] } = {
   ],
 };
 
-// Encabezado de /proyectos.
-export const capituloProyectos = "Capítulo 3: La forma habitada";
-
 export const contacto = {
-  capitulo: "Capítulo 4: Contacto y colaboración",
   titulo: "El diálogo abierto",
   subtitulo: "Mesas de trabajo y colaboración",
   ciudad: "Bogotá, Colombia",
   telefono: "+57 310 398 0317",
   email: "yusalazarr@unal.edu.co",
-  instagram: "@Linae.design",
+  instagram: "@linae.design",
   cta: "Escríbeme",
 };
 

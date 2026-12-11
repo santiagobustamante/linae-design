@@ -347,3 +347,168 @@ html[data-transicion="filtro"]::view-transition-old(*):only-child {
     animation: none !important;
   }
 }
+
+/* ───────────── Fichas de proyecto: tira del mood board y momentos ───────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .tira-pista {
+    animation: tira 60s linear infinite;
+  }
+  .tira:hover .tira-pista {
+    animation-play-state: paused;
+  }
+  .anim-momento {
+    animation: aparecer 0.5s ease-out backwards;
+  }
+}
+
+@keyframes tira {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* La hoja de la revista al pasar (components/motion/Revista.tsx). */
+.hoja-adelante { animation: hoja-adelante 0.8s ease-in-out forwards; }
+.hoja-atras { animation: hoja-atras 0.8s ease-in-out forwards; }
+.hoja-sale { animation: hoja-sale 0.6s ease-in forwards; }
+.hoja-entra { animation: hoja-sale 0.6s ease-out reverse forwards; }
+@keyframes hoja-adelante { to { transform: rotateY(-180deg); } }
+@keyframes hoja-atras { to { transform: rotateY(180deg); } }
+@keyframes hoja-sale { to { transform: rotateY(-100deg); opacity: 0.4; } }
+
+/* ───────────── Tarjetas de proyecto ───────────── */
+
+.tarjeta-media {
+  transform: perspective(900px) rotateX(calc(var(--my, 0) * -7deg)) rotateY(calc(var(--mx, 0) * 9deg));
+  transition: transform 0.35s var(--ease-salida);
+}
+/* Los objetos recortados se paran sobre un escenario de su color: una luz
+   desde arriba y el piso apenas más oscuro. */
+.tarjeta-escenario {
+  background:
+    radial-gradient(75% 65% at 50% 32%, rgb(255 255 255 / 0.75), transparent 100%),
+    linear-gradient(to bottom, transparent 68%, rgb(60 40 20 / 0.07)),
+    var(--escenario);
+}
+/* La segunda foto se abre desde abajo, como una cortina. */
+.tarjeta-asomo {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.6s var(--ease-cortina);
+}
+.tarjeta:hover .tarjeta-asomo,
+.tarjeta:focus-visible .tarjeta-asomo {
+  clip-path: inset(0);
+}
+/* Sin puntero, la cortina sube y baja sola. */
+@media (hover: none) {
+  .tarjeta-asomo {
+    animation: asomo 7s var(--ease-cortina) infinite;
+  }
+}
+@keyframes asomo {
+  0%, 55%, 100% { clip-path: inset(100% 0 0 0); }
+  65%, 90% { clip-path: inset(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta-media {
+    transform: none;
+    transition: none;
+  }
+  .tarjeta-asomo {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ───────────── Habilidades ───────────── */
+
+.habilidad-cortina {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.55s var(--ease-cortina);
+}
+.habilidad-sigla {
+  display: block;
+  transition: transform 0.55s var(--ease-salida);
+  transform-origin: left center;
+}
+.habilidad:hover .habilidad-cortina,
+.habilidad:focus-visible .habilidad-cortina {
+  clip-path: inset(0);
+}
+.habilidad:hover .habilidad-sigla,
+.habilidad:focus-visible .habilidad-sigla {
+  transform: scale(1.12) rotate(-4deg);
+}
+/* Entran una tras otra cuando la sección aparece. */
+html[data-js] [data-reveal="oculto"] .habilidad {
+  opacity: 0;
+}
+html[data-js] [data-reveal="visible"] .habilidad {
+  animation: habilidad-entra 0.7s var(--ease-salida) both;
+  animation-delay: calc(var(--i) * 130ms);
+}
+@keyframes habilidad-entra {
+  from { opacity: 0; translate: 0 2.5rem; }
+}
+@media (hover: none) {
+  .habilidad-cortina {
+    animation: habilidad-turno 8s var(--ease-cortina) infinite;
+    animation-delay: calc(var(--i) * 2s + 1s);
+  }
+}
+@keyframes habilidad-turno {
+  0%, 24%, 100% { clip-path: inset(100% 0 0 0); }
+  5%, 19% { clip-path: inset(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .habilidad-cortina,
+  .habilidad-sigla {
+    animation: none;
+    transition: none;
+  }
+  html[data-js] [data-reveal] .habilidad {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* ───────────── Cinta de proyectos ───────────── */
+
+.cinta {
+  overflow: hidden;
+}
+.cinta-pista {
+  padding-left: var(--gutter);
+  animation: cinta 40s linear infinite;
+}
+@keyframes cinta {
+  /* Justo una de las dos listas; el margen inicial no se repite. */
+  to { translate: calc(-50% + var(--gutter) / 2) 0; }
+}
+.cinta[data-quieta] .cinta-pista {
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  .cinta:hover .cinta-pista {
+    animation-play-state: paused;
+  }
+}
+/* Con el teclado se vuelve una fila normal, para que la tarjeta enfocada se vea. */
+.cinta:has(:focus-visible) {
+  overflow-x: auto;
+}
+.cinta:has(:focus-visible) .cinta-pista {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinta {
+    overflow-x: auto;
+  }
+  .cinta-pista {
+    animation: none;
+  }
+  .cinta-copia,
+  .cinta-boton {
+    display: none;
+  }
+}

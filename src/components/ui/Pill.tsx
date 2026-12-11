@@ -6,12 +6,19 @@ const categoryStyles: Record<Proyecto["categoria"], string> = {
   Investigación: "bg-dustyrose text-ink",
 };
 
-export default function Pill({ categoria }: { categoria: Proyecto["categoria"] }) {
+export default function Pill({
+  categoria,
+  etiqueta = categoria,
+}: {
+  categoria: Proyecto["categoria"];
+  /** Texto más preciso que la categoría; el color sigue siendo el de ella. */
+  etiqueta?: string;
+}) {
   return (
     <span
-      className={`t-etiqueta inline-flex items-center rounded-full px-3 py-1 text-[0.6875rem] ${categoryStyles[categoria]}`}
+      className={`t-etiqueta inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-3 py-1 text-[0.6875rem] ${categoryStyles[categoria]}`}
     >
-      {categoria}
+      {etiqueta}
     </span>
   );
 }

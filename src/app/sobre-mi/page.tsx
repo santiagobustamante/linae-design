@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import BrandBanner from "@/components/ui/BrandBanner";
+import Habilidades from "@/components/ui/Habilidades";
 import VideoSilencioso from "@/components/ui/VideoSilencioso";
 import FadeIn from "@/components/motion/FadeIn";
 import ScrollReveal from "@/components/motion/ScrollReveal";
@@ -111,6 +112,17 @@ export default function SobreMiPage() {
         </ScrollReveal>
       </section>
 
+      <section aria-labelledby="habilidades" className="container-brand pb-16 sm:pb-24">
+        <ScrollReveal variant="text">
+          <div className="flex flex-col gap-5">
+            <h2 id="habilidades" className="t-subtitulo text-burgundy">
+              Habilidades
+            </h2>
+            <Habilidades />
+          </div>
+        </ScrollReveal>
+      </section>
+
       {/* Separador de "El método y la escucha". */}
       <BrandBanner>
         <div className="container-brand py-20 sm:py-28">
@@ -129,7 +141,7 @@ export default function SobreMiPage() {
       {/* El método en la práctica. Las columnas guardan la proporción de cada
           pieza (3:4 las fotos, 9:16 los videos): quedan a la misma altura sin
           recortar ninguna. */}
-      <section aria-labelledby="practica" className="container-brand flex flex-col gap-5 pt-16 sm:pt-24">
+      <section aria-labelledby="practica" className="container-brand flex flex-col gap-5 py-16 sm:py-24">
         <h2 id="practica" className="t-subtitulo text-burgundy">
           {practica.titulo}
         </h2>
@@ -172,19 +184,6 @@ export default function SobreMiPage() {
             ))}
           </ul>
         </ScrollReveal>
-      </section>
-
-      {/* Mismas columnas que Formación: el principio a la izquierda y su
-          explicación a la derecha. */}
-      <section className="container-brand flex flex-col gap-12 py-16 sm:py-24">
-        {metodo.valores.map((v) => (
-          <ScrollReveal key={v.titulo} variant="text">
-            <div className="grid gap-4 border-t border-burgundy/25 pt-8 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:gap-x-16">
-              <h2 className="t-subtitulo">{v.titulo}</h2>
-              <p className="t-texto text-ink/80">{v.texto}</p>
-            </div>
-          </ScrollReveal>
-        ))}
       </section>
     </main>
   );
